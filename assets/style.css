@@ -1,0 +1,90 @@
+/* =========================================================
+   業務アシスタントAI  —  落ち着いた“書く道具”のデザイン。
+   方針: 暖かいグレー＋琥珀(オーカー)の一点アクセント。
+        装飾を抑え、文章が主役。絵文字やグラデは使わない。
+   ========================================================= */
+:root{
+  --bg:#f7f5f1; --side:#2b2926; --side-2:#353128; --ink:#232020; --soft:#5c574f; --faint:#9a948a;
+  --accent:#b07a32; --accent-deep:#8f6224; --accent-tint:#f3ebda; --line:#e6e2da;
+  --bot:#efece6; --bad:#a8503e;
+  --sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+  --serif:"Hiragino Mincho ProN","Yu Mincho","游明朝",serif;
+  --shadow:0 1px 2px rgba(35,32,32,.05),0 8px 22px rgba(35,32,32,.07);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased;font-size:14px}
+
+/* login */
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#efece6}
+.login .box{width:380px;max-width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;padding:32px 30px;box-shadow:var(--shadow)}
+.login .logo{font-weight:800;font-size:19px;text-align:center}
+.login .logo span{color:var(--accent)}
+.login .sub{text-align:center;font-size:10.5px;letter-spacing:.2em;color:var(--faint);margin:4px 0 22px}
+.login label{display:block;font-size:12px;color:var(--soft);margin:14px 0 5px;font-weight:600}
+.login input{width:100%;border:1px solid var(--line);border-radius:7px;padding:11px 13px;font-size:15px;font-family:var(--sans)}
+.login input:focus{outline:none;border-color:var(--accent)}
+.login .btn{width:100%;margin-top:20px}
+.login .hint{margin-top:16px;font-size:11.5px;color:var(--faint);text-align:center;line-height:1.7;border-top:1px solid var(--line);padding-top:14px}
+.msg-error{background:#f7ece9;color:#7a392e;border-left:3px solid var(--bad);padding:9px 13px;font-size:13px;border-radius:0 6px 6px 0;margin-bottom:6px}
+
+.btn{display:inline-block;border:1px solid var(--accent);background:var(--accent);color:#fff;font-family:var(--sans);font-size:14px;font-weight:600;padding:11px 18px;border-radius:7px;cursor:pointer;text-decoration:none;text-align:center}
+.btn:hover{background:var(--accent-deep)}
+
+/* app shell */
+.app{display:grid;grid-template-columns:264px 1fr;height:100vh}
+@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{display:none}}
+
+.sidebar{background:var(--side);color:#d8d2c6;display:flex;flex-direction:column;min-height:0}
+.sb-top{padding:18px 16px 12px}
+.sidebar .logo{font-weight:800;font-size:16px;color:#fff;margin-bottom:14px}
+.sidebar .logo span{color:#d8a85e}
+.newbtn{display:block;text-align:center;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:10px;color:#efe9dd;text-decoration:none;font-size:13.5px}
+.newbtn:hover{background:rgba(255,255,255,.07)}
+.convs{flex:1;overflow-y:auto;padding:6px 8px}
+.conv{display:flex;align-items:center;border-radius:8px;margin-bottom:2px}
+.conv:hover{background:rgba(255,255,255,.06)}
+.conv.on{background:rgba(255,255,255,.12)}
+.conv-link{flex:1;color:#d8d2c6;text-decoration:none;font-size:13px;padding:9px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conv.on .conv-link{color:#fff}
+.conv form{margin:0}
+.conv-del{border:0;background:none;color:#8c867a;cursor:pointer;font-size:14px;padding:6px 9px;opacity:0}
+.conv:hover .conv-del{opacity:1}
+.conv-del:hover{color:#e0a89a}
+.sb-foot{padding:13px 16px;border-top:1px solid rgba(255,255,255,.1);font-size:11.5px;color:#9a948a;line-height:1.8}
+.sb-foot a{color:#cbb589}
+.sb-foot .mode{color:#d8a85e;margin-bottom:2px}
+
+/* chat */
+.chat{display:flex;flex-direction:column;min-height:0;height:100vh}
+.msgs{flex:1;overflow-y:auto;padding:26px 0}
+.welcome{max-width:680px;margin:8vh auto 0;text-align:center;color:var(--faint);padding:0 22px}
+.welcome .wtitle{font-family:var(--serif);font-size:24px;color:var(--ink);margin-bottom:8px}
+.welcome p{font-size:14px}
+
+.m{max-width:760px;margin:0 auto 18px;display:flex;gap:13px;padding:0 22px}
+.m .ic{width:30px;height:30px;border-radius:8px;flex:none;display:grid;place-items:center;font-size:12px;font-weight:700}
+.m.bot .ic{background:var(--accent-tint);color:var(--accent-deep)}
+.m.user .ic{background:#e4e0d8;color:var(--soft)}
+.m .bubble{padding:11px 15px;border-radius:12px;font-size:14.5px;white-space:pre-wrap;word-break:break-word;flex:1}
+.m.bot .bubble{background:var(--bot);border-top-left-radius:4px}
+.m.user{flex-direction:row-reverse}
+.m.user .bubble{background:var(--side);color:#f3efe7;border-top-right-radius:4px;flex:0 1 auto}
+.m .bubble .src{display:block;font-size:10.5px;color:var(--faint);margin-top:8px}
+.m.user .bubble .src{color:#b8b0a2}
+
+.typing{display:flex;gap:5px;padding:14px 15px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--faint);animation:bb 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes bb{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+
+.composer-wrap{border-top:1px solid var(--line);background:var(--bg);padding:12px 22px 10px}
+.quick{max-width:760px;margin:0 auto 10px;display:flex;gap:7px;flex-wrap:wrap}
+.qa{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;font-size:12.5px;color:var(--soft);cursor:pointer;font-family:var(--sans)}
+.qa:hover{border-color:var(--accent);color:var(--accent-deep)}
+.composer{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:flex-end}
+.composer textarea{flex:1;border:1px solid var(--line);border-radius:14px;padding:12px 15px;font-family:var(--sans);font-size:15px;resize:none;max-height:160px;background:#fff}
+.composer textarea:focus{outline:none;border-color:var(--accent)}
+.send{border:0;background:var(--accent);color:#fff;width:46px;height:46px;border-radius:12px;cursor:pointer;font-size:20px;flex:none;line-height:1}
+.send:disabled{background:#cdbfa3}
+.cfoot{max-width:760px;margin:8px auto 0;font-size:11px;color:var(--faint);text-align:center}
